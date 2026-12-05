@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How AI Actually Works: an interactive field guide</title>
+<meta name="description" content="Everything you need to understand artificial intelligence, from a single neuron to chatbots, image generators and safety, explained with live, hands-on demos.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="cinema.css">
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="m">How AI actually works &nbsp;/&nbsp; loading the demos</div><div class="n">0</div><div class="l"></div></div>
+<div id="prog"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav id="rail" aria-label="Chapters"></nav>
+<div id="top">
+  <a class="logo" href="#hero">AI Field Guide<small>Interactive · 2026</small></a>
+  <div class="now" aria-live="polite"></div>
+  <button class="pill acc" id="indexBtn" type="button" aria-expanded="false"><i></i>Index</button>
+</div>
+<div id="index" aria-hidden="true"><div class="cols5"></div><div class="peek"><span class="meta">Chapter</span><b>Pick a chapter</b><p></p></div><button class="pill close" type="button">Close</button></div>
+
+<header id="hero">
+  <div class="hero-meta"><span>An interactive field guide</span><span><b>37</b> chapters · <b>5</b> parts · <b>0</b> text boxes</span><span>Edition 2026</span></div>
+  <h1>How AI <em>actually</em> works.</h1>
+  <div id="heroFrame">
+    <div class="hf tl"><span class="live"></span><b>Live</b> · a neural network, thinking</div>
+    <div class="hf tr">5 layers · 38 neurons<br>signals flow left → right</div>
+    <div class="hf br">Fig. 00</div>
+    <div class="scrawl"><span class="fine">move your mouse over it</span><span class="coarse">touch it</span><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M6 8 C 40 6, 80 20, 104 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M90 52 L105 58 L106 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="marks"><span>+</span><span class="t">Scroll to explore</span><span>+</span></div>
+  <div class="hero-lower">
+    <p class="sub">From one artificial neuron to the chatbots, image generators and agents changing the world. <b>No maths needed, no jargon left unexplained.</b> Every idea comes with something you can touch.</p>
+    <div><div class="toc" id="toc"></div></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ PART I ============ -->
+<div class="part"><div class="eyebrow">Part one</div><h3>The big <em>picture</em></h3></div>
+
+<section class="ch" id="map" data-title="What AI is" data-blurb="The family tree: AI, machine learning, deep learning, LLMs.">
+  <div class="kick">The map</div>
+  <h2>“AI” is a family, <span class="g">not one thing.</span></h2>
+  <p class="lede">Artificial intelligence is any system that does something we would call smart if a person did it: recognising a face, translating a sentence, winning at chess. The words people throw around (machine learning, deep learning, generative AI, LLMs) are circles nested inside each other.</p>
+  <div id="lab-map"></div>
+  <ul class="take">
+    <li>Older AI was <b>written by hand</b>: people typed the rules. Modern AI <b>learns the rules</b> from examples.</li>
+    <li>Almost everything called “AI” today is <b>deep learning</b>: big neural networks trained on lots of data.</li>
+    <li>ChatGPT, Claude and Gemini are <b>large language models</b>, the innermost circle.</li>
+  </ul>
+</section>
+
+<!-- ============ PART II ============ -->
+<div class="part"><div class="eyebrow">Part two</div><h3>How machines <em>learn</em></h3></div>
+
+<section class="ch" id="neuron" data-title="One artificial neuron" data-blurb="The smallest piece: weigh the inputs, add them up, decide.">
+  <div class="kick">The building block</div>
+  <h2>A neuron is just a <span class="g">weighted vote.</span></h2>
+  <p class="lede">An artificial neuron takes some numbers in, multiplies each by a <b>weight</b> (how much it matters), adds them up with a <b>bias</b>, and passes the total through a simple function (here, one that squashes it into an answer between 0 and 1). That is all. Here it sorts dots into two kinds. Drag the sliders and watch the dividing line move, or let the neuron learn the weights by itself.</p>
+  <div id="lab-neuron"></div>
+  <div class="cols">
+    <p><b>Learning means nudging weights.</b> The neuron looks at how wrong it is, works out which way each weight should move to be a bit less wrong, and moves it a little. Repeat thousands of times.</p>
+    <p><b>One neuron can only draw a straight line.</b> Pick “tangled” above and see it fail. That is why we stack neurons into networks.</p>
+  </div>
+</section>
+
+<section class="ch" id="descent" data-title="Gradient descent" data-blurb="How learning actually happens: rolling downhill on a landscape of error.">
+  <div class="kick">The learning rule</div>
+  <h2>Learning is <span class="g">rolling downhill.</span></h2>
+  <p class="lede">Imagine every possible setting of a model's weights as a spot on a landscape. The height is the <b>loss</b>: how wrong the model is. Training starts somewhere random and keeps stepping downhill. That method, <b>gradient descent</b>, trains almost every AI system in existence. Click the landscape to drop a ball.</p>
+  <div id="lab-descent"></div>
+  <ul class="take">
+    <li>The <b>learning rate</b> is the step size. Too small: painfully slow. Too big: it overshoots and bounces out of the valley.</li>
+    <li>Real models have <b>billions</b> of weights, so the landscape has billions of directions, not two. The idea is identical.</li>
+    <li><b>Momentum</b> lets the ball carry speed, so it rolls through small bumps instead of getting stuck.</li>
+  </ul>
+</section>
+
+<section class="ch" id="network" data-title="Neural networks" data-blurb="Stack neurons in layers and they can learn any shape. Train one live.">
+  <div class="kick">Deep learning</div>
+  <h2>Stack neurons and they can <span class="g">learn any shape.</span></h2>
+  <p class="lede">A neural network is layers of neurons, each layer feeding the next. Early layers learn simple features, later layers combine them into complicated ones. This one is training live, right now, in your browser. Each little square shows what one neuron has learned to look for. Pick a dataset and watch it figure it out.</p>
+  <div id="lab-network"></div>
+  <div class="cols">
+    <p><b>“Deep” just means many layers.</b> An image model might have a hundred: edges, then textures, then eyes and wheels, then “cat” or “car”. Nobody programs those features. They appear because they help lower the loss.</p>
+    <p><b>Backpropagation</b> sends the error backwards so every weight knows which way to move. Watch it happen below.</p>
+  </div>
+  <div id="lab-backprop"></div>
+</section>
+
+<section class="ch" id="overfit" data-title="Memorising vs learning" data-blurb="Overfitting: why a model that aces practice can fail the real test.">
+  <div class="kick">Generalisation</div>
+  <h2>Memorising is <span class="g">not learning.</span></h2>
+  <p class="lede">The goal of training is not to score well on the examples a model has seen. It's to do well on examples it <em>hasn't</em> seen. A model that is too flexible can thread a curve through every training point, noise and all, and then fail badly on anything new. That is <b>overfitting</b>. Turn up the flexibility and watch the gap open.</p>
+  <div id="lab-overfit"></div>
+  <ul class="take">
+    <li>Data is always split: a <b>training set</b> to learn from, and a <b>test set</b> kept hidden to check the model really learned.</li>
+    <li>The cure is usually <b>more data</b>, a simpler model, or tricks that penalise wild solutions (regularisation).</li>
+    <li>Many big neural networks have more parameters than training examples, yet still generalise well. Exactly why is still an active research question.</li>
+  </ul>
+</section>
+
+<!-- ============ PART III ============ -->
+<div class="part"><div class="eyebrow">Part three</div><h3>Inside a <em>language</em> model</h3></div>
+
+<section class="ch" id="tokens" data-title="Tokens" data-blurb="Models don't see letters or words. They see token numbers.">
+  <div class="kick">How text goes in</div>
+  <h2>Models don't read words. <span class="g">They read tokens.</span></h2>
+  <p class="lede">Before a language model sees your message, it is chopped into <b>tokens</b>: common words, pieces of words, punctuation, spaces. Each token becomes a number. Common words get one token; rare words get split into chunks. Pick a sentence to see it chopped up.</p>
+  <div id="lab-tokens"></div>
+  <ul class="take">
+    <li>In English, one token is about <b>¾ of a word</b>, roughly 4 characters. Many other languages need more tokens for the same meaning.</li>
+    <li>Because the model sees “straw” + “berry”, not letters, <b>counting letters</b> or spelling backwards is surprisingly hard for it.</li>
+    <li>Usage limits and prices for AI tools are counted in tokens, not words.</li>
+  </ul>
+</section>
+
+<section class="ch" id="embeddings" data-title="Embeddings" data-blurb="Meaning becomes location. Similar ideas sit close together.">
+  <div class="kick">How meaning is stored</div>
+  <h2>Meaning becomes <span class="g">a place in space.</span></h2>
+  <p class="lede">Each token is turned into a long list of numbers called an <b>embedding</b>: a position in a space with hundreds or thousands of directions. Training arranges that space so similar meanings land near each other, and even the <em>directions</em> mean something. Click any word to see its neighbours, or run an analogy.</p>
+  <div id="lab-embeddings"></div>
+  <div class="cols">
+    <p><b>Directions carry meaning.</b> The step from “man” to “woman” points the same way as “king” to “queen”. Try the sums below.</p>
+    <p><b>This picture is squashed.</b> Real embeddings have thousands of dimensions; we are showing a 2-D map, like a flat map of a round planet. Embeddings also power search, recommendations and “find similar” features.</p>
+  </div>
+  <div id="lab-wordmath"></div>
+</section>
+
+<section class="ch" id="attention" data-title="Attention" data-blurb="The transformer's key idea: every word looks at every other word.">
+  <div class="kick">The transformer</div>
+  <h2>Every word <span class="g">looks at every other word.</span></h2>
+  <p class="lede">In 2017 a paper called <em>“Attention Is All You Need”</em> introduced the <b>transformer</b>, the design behind nearly every modern AI model. Its core move: each token asks “which other tokens matter for understanding me?” and pulls in information from them. Click a word to see where it looks. Then change the last word and watch what “it” means flip.</p>
+  <div id="lab-attention"></div>
+  <ul class="take">
+    <li>A model runs many <b>attention heads</b> in parallel; each learns to track a different kind of relationship.</li>
+    <li>Attention is stacked in dozens of <b>layers</b>, so understanding is built up step by step.</li>
+    <li>Every token attending to the tokens around it is why long inputs cost much more computing power.</li>
+    <li>In chatbots, each word can only look <b>back</b> at earlier words. So in a chatbot it is really “tired” or “wide” that looks back to “animal” or “street” and settles what “it” means. The demo shows the two-way version from the original 2017 paper.</li>
+  </ul>
+  <p class="small" style="max-width:70ch;margin-top:18px">The first three heads are hand-drawn to show the idea clearly. “Real GPT-2 head” shows actual weights from GPT-2 small; real heads are messier and are studied by researchers in a field called interpretability.</p>
+</section>
+
+<section class="ch" id="nexttoken" data-title="Predicting the next token" data-blurb="A chatbot writes one token at a time, rolling weighted dice.">
+  <div class="kick">How text comes out</div>
+  <h2>It writes <span class="g">one token at a time.</span></h2>
+  <p class="lede">Underneath everything, a language model does one job: given the text so far, give a probability for every possible next token. Then one is picked, added to the text, and the whole thing runs again. Every answer you have ever got from a chatbot was built this way, token by token. Try generating, and play with the dials.</p>
+  <div id="lab-nexttoken"></div>
+  <div class="cols">
+    <p><b>Temperature</b>: low plays safe, high takes risks. Try it in the lab above.</p>
+    <p><b>Top-p</b> trims away unlikely words before the pick, which makes answers <i>less</i> random.</p>
+  </div>
+</section>
+
+<section class="ch" id="training" data-title="How a chatbot is made" data-blurb="Pre-training, fine-tuning, feedback: from text predictor to assistant.">
+  <div class="kick">The training pipeline</div>
+  <h2>From autocomplete <span class="g">to assistant.</span></h2>
+  <p class="lede">A chatbot is built in stages. First it reads an enormous amount of text and learns to predict it. That makes it knowledgeable but not helpful: it just continues whatever you type. Then it is taught to follow instructions, and finally tuned on human (and AI) feedback about which answers are better. Step through the stages and see how its answer to the same question changes.</p>
+  <div id="lab-training"></div>
+  <ul class="take">
+    <li><b>Pre-training</b> is the expensive part: weeks to months on thousands of specialised chips, reading a large slice of the public internet, books and code.</li>
+    <li><b>Fine-tuning</b> uses far less data, but it is what turns raw knowledge into a helpful, polite assistant.</li>
+    <li>The model's knowledge stops at its <b>training cutoff</b>. Anything newer has to come from a search tool or from you.</li>
+  </ul>
+</section>
+
+<section class="ch" id="scaling" data-title="Why bigger works" data-blurb="Scaling laws: more parameters, more data, more compute, lower error.">
+  <div class="kick">Scaling</div>
+  <h2>Bigger, more data, <span class="g">predictably better.</span></h2>
+  <p class="lede">One of the most important discoveries in modern AI is how <em>predictable</em> progress is. Make a model bigger (more <b>parameters</b>), train it on more text (more <b>tokens</b>), and its error falls along a smooth curve you can calculate in advance. These <b>scaling laws</b> are why companies spend billions on bigger training runs. Pick a model size and a dataset size and see what the formula predicts.</p>
+  <div id="lab-scaling"></div>
+  <ul class="take">
+    <li>Training compute is roughly <b>6 × parameters × tokens</b> operations. Frontier models now use more than 10<sup>25</sup>, and the largest more than 10<sup>26</sup>.</li>
+    <li>In 2022 the Chinchilla paper showed many models were too big for their data. For a fixed budget, about <b>20 tokens per parameter</b> was the sweet spot.</li>
+    <li>Lower loss is not the whole story: some skills seem to appear fairly suddenly as models grow, and researchers still argue about why.</li>
+  </ul>
+  <p class="small" style="max-width:76ch;margin-top:18px">Predicted loss uses the formula fitted in DeepMind's Chinchilla paper (Hoffmann et al., 2022): L = 1.69 + 406.4/N<sup>0.34</sup> + 410.7/D<sup>0.28</sup>. A 2024 replication by Epoch AI re-fitted these constants, so treat the predicted values as illustrative. Real models differ in data and design, so treat the dots as rough placements, not measurements.</p>
+  <h3 class="sub3">The real record: <span class="g">every notable model since 1950.</span></h3>
+  <p class="lede">Scaling isn't just theory. Researchers at <b>Epoch AI</b> track the computing power used to train every notable AI model ever published. Put them on one chart and the pattern jumps out: since about 2010 the compute used to train the biggest models has grown at a steady, astonishing rate. Each dot is a real model. Tap one to see what it is.</p>
+  <div id="lab-epoch"></div>
+</section>
+
+<section class="ch" id="cost" data-title="What it costs" data-blurb="The computing power and electricity it takes to train a model, and to answer you.">
+  <div class="kick">Compute and energy</div>
+  <h2>Intelligence, <span class="g">paid for in electricity.</span></h2>
+  <p class="lede">Every number a model learns was paid for in arithmetic. Training one means doing roughly <b>six operations for every parameter, for every token</b> of training text, on thousands of specialised chips running for weeks to months. That is why the biggest models cost hundreds of millions of dollars and why AI companies are securing their own power supplies. Set a model size and a dataset size and see the bill.</p>
+  <div id="lab-cost"></div>
+  <ul class="take">
+    <li><b>Training</b> happens once and is enormous. <b>Answering</b> happens billions of times and is tiny each time, so across a year, running popular models can use more energy than training them.</li>
+    <li>One typical chatbot text answer uses about <b>0.3 watt-hours</b>. Long reasoning answers and video use far more. Compare it with your day below.</li>
+    <li>Chips get more efficient every year, but demand grows faster. Data centres' share of electricity use is rising: the 2026 Stanford AI Index counts about 30 gigawatts of AI data-centre capacity worldwide, roughly the output of 30 large power stations. That is why energy is now a central question in AI.</li>
+  </ul>
+  <div id="lab-energy"></div>
+  <h3 class="sub3">The real bills: <span class="g">from $16 to hundreds of millions.</span></h3>
+  <p class="lede">Epoch AI estimates what each training run cost in rented computing time. AlexNet, the 2012 model that started the deep-learning boom, cost about the price of a pizza. The largest models of 2025 cost hundreds of millions of dollars, and the trend is still climbing.</p>
+  <div id="lab-costreal"></div>
+  <h3 class="sub3">A trick to save work: <span class="g">mixture of experts.</span></h3>
+  <p class="lede">Many of today's biggest models don't use all their parameters for every word. They're split into many <b>experts</b>, and a small <b>router</b> picks a few of them for each token. The model can hold a huge amount of knowledge while each word costs only a fraction of the arithmetic.</p>
+  <div id="lab-moe"></div>
+</section>
+
+<section class="ch" id="evals" data-title="How we test AI" data-blurb="Benchmarks, leaked answers, and measuring how long a task AI can handle.">
+  <div class="kick">Benchmarks</div>
+  <h2>How do we know <span class="g">it's any good?</span></h2>
+  <p class="lede">New models arrive with tables of test scores called <b>benchmarks</b>: exams of maths problems, coding tasks or science questions. They are useful but easy to over-read. Tests get <b>saturated</b> when top models all score near 100%, and they <b>leak</b>: when test questions end up in the training data, a model can remember answers instead of working them out. Researchers keep inventing harder and fresher tests. One of the most watched measures how <em>long</em> a task AI agents can complete.</p>
+  <div id="lab-evals"></div>
+  <ul class="take">
+    <li>A high score on a famous benchmark is a hint, not proof. The best evaluations use secret or brand-new questions.</li>
+    <li>The research group METR found that the length of task the best AI agents can complete half the time has been <b>doubling roughly every six to seven months</b> since 2019, and since 2023 about every four months. Nobody knows how long that trend will continue.</li>
+    <li>The test that matters most is your own: try a model on the kind of work you actually do.</li>
+  </ul>
+  <p class="small" style="max-width:76ch;margin-top:18px">The leaked-test view is a simulation with made-up questions. The task-length chart plots METR's published measurements (Time Horizon 1.1, read December 2026); the dashed part is the trend extended, not a measurement.</p>
+</section>
+
+<section class="ch" id="thinking" data-title="Thinking models" data-blurb="Why letting a model think before it answers makes it smarter.">
+  <div class="kick">Reasoning</div>
+  <h2>Thinking out loud <span class="g">makes it smarter.</span></h2>
+  <p class="lede">A model spends the same amount of computation on every token it writes. So if it must answer in one word, it gets one token's worth of thought. Let it write out steps first and it can work through the problem, check itself and change its mind. <b>Reasoning models</b> are trained to do this: they produce a hidden scratchpad of “thinking” before the answer. Compare instant answers with thought-through ones.</p>
+  <div id="lab-thinking"></div>
+  <div class="cols">
+    <p><b>Thinking costs time and tokens,</b> and only helps on hard problems. Set the budget below.</p>
+    <p><b>It's trained with reinforcement learning.</b> Models are given problems with checkable answers (maths, code that must pass tests) and rewarded for getting them right. Useful habits, like double-checking, emerge from that reward.</p>
+  </div>
+  <div id="lab-budget"></div>
+  <p class="small" style="max-width:70ch;margin-top:18px">The thinking shown is written to illustrate the idea. Real reasoning traces are longer and messier.</p>
+</section>
+
+<section class="ch" id="agents" data-title="Agents and tools" data-blurb="When AI stops just talking and starts doing: the agent loop.">
+  <div class="kick">From chat to action</div>
+  <h2>When AI starts <span class="g">doing things.</span></h2>
+  <p class="lede">An <b>agent</b> is a language model in a loop with tools. It thinks about what to do, calls a tool (search the web, run code, click a button), reads the result, and decides the next step, until the job is done. The model only ever writes text; the app around it turns special text into real actions. Step through a run.</p>
+  <div id="lab-agents"></div>
+  <ul class="take">
+    <li>A <b>tool call</b> is just structured text, like <code>search("…")</code>. The app runs it and pastes the result back into the context window.</li>
+    <li>Each step can go wrong, and errors compound over long tasks. Good agents check their work and recover.</li>
+    <li>Agents that spend money, send messages or delete things should <b>ask a human first</b>.</li>
+  </ul>
+  <h3 class="sub3">The newest security problem: <span class="g">prompt injection.</span></h3>
+  <p class="lede">An agent reads web pages, emails and documents, and to a language model, all text looks alike. So anyone who can put text in front of your agent can try to give it orders. This is <b>prompt injection</b>, and it's one of the main unsolved security problems for AI agents. Here an agent is asked to summarise an inbox, and one email hides an instruction meant for the AI.</p>
+  <div id="lab-inject"></div>
+  <ul class="take">
+    <li>There is no complete fix yet. Training helps, and so does keeping a human in the loop for anything that can't be undone.</li>
+    <li>Be careful giving an agent access to your email, files and accounts at the same time as letting it read untrusted content.</li>
+  </ul>
+</section>
+
+<section class="ch" id="rag" data-title="Looking things up" data-blurb="Retrieval: how AI answers from your documents instead of memory.">
+  <div class="kick">Retrieval-augmented generation</div>
+  <h2>Don't remember it. <span class="g">Look it up.</span></h2>
+  <p class="lede">A model can't know your company handbook, your notes or yesterday's news. <b>Retrieval-augmented generation (RAG)</b> fixes that: turn every document into an embedding, find the ones closest in meaning to the question, and paste them into the context window before the model answers. Ask the assistant below a question, with and without retrieval.</p>
+  <div id="lab-rag"></div>
+  <div class="cols">
+    <p><b>Search by meaning, not by keyword.</b> Compare the two below.</p>
+    <p><b>Grounded answers can cite their sources</b>, so you can check them. This is how “chat with your PDF”, company assistants and AI search engines work. The model's weights never change; only what's in its window does.</p>
+  </div>
+  <div id="lab-search"></div>
+</section>
+
+<section class="ch" id="context" data-title="Context and memory" data-blurb="What the model can see right now, and what it forgets.">
+  <div class="kick">Working memory</div>
+  <h2>It only knows <span class="g">what fits in the window.</span></h2>
+  <p class="lede">A model's weights don't change while you chat with it. Its only “memory” of your conversation is the <b>context window</b>: the text it is fed each time, including everything said so far. The window has a size limit in tokens. Grow the conversation and see what falls out.</p>
+  <div id="lab-context"></div>
+  <div class="cols">
+    <p><b>Every reply re-reads the whole chat.</b> The model remembers nothing between replies.</p>
+    <p><b>“Memory” is pasted-in notes,</b> and so are search results. See exactly what gets sent below.</p>
+  </div>
+  <div id="lab-sends"></div>
+</section>
+
+<!-- ============ PART IV ============ -->
+<div class="part"><div class="eyebrow">Part four</div><h3>Beyond <em>text</em></h3></div>
+
+<section class="ch" id="vision" data-title="How AI sees" data-blurb="Filters sliding over pixels: the start of every vision model.">
+  <div class="kick">Computer vision</div>
+  <h2>Seeing starts with <span class="g">tiny filters.</span></h2>
+  <p class="lede">To a computer an image is a grid of numbers, one per pixel. A vision network slides small grids of weights called <b>filters</b> across it. Each filter lights up where it finds its pattern: an edge, a corner, a texture. Choose a filter and press Scan to watch it work, pixel by pixel.</p>
+  <div id="lab-vision"></div>
+  <div class="cols">
+    <p><b>Layers build up meaning:</b> lines, then shapes, then an answer. Step through them below.</p>
+    <p><b>Networks that use filters are called convolutional neural networks</b> (CNNs). Many newer vision models are transformers instead: they cut the image into patches and treat each patch like a token, using attention.</p>
+  </div>
+  <div id="lab-layers"></div>
+</section>
+
+<section class="ch" id="audio" data-title="How AI hears" data-blurb="Sound becomes a picture: spectrograms, speech recognition, voices.">
+  <div class="kick">Speech and sound</div>
+  <h2>Sound becomes <span class="g">a picture.</span></h2>
+  <p class="lede">A microphone records air pressure thousands of times a second: a wiggly line called a <b>waveform</b>. AI models usually turn it into a <b>spectrogram</b> first, a picture of which pitches are loud at each moment. Then speech recognition reads that picture much like a vision model reads an image. Pick a sound, play it, and see its spectrogram.</p>
+  <div id="lab-audio"></div>
+  <ul class="take">
+    <li>Many <b>speech-to-text</b> models, such as Whisper, turn spectrogram slices into text tokens, using the same encoder-decoder transformer ideas as translation.</li>
+    <li><b>Text-to-speech</b> runs the other way: text in, spectrogram or audio tokens out, then turned back into sound. Voice cloning needs only seconds of someone's voice, which is why voice scams are a real risk.</li>
+    <li>Each vowel has characteristic bands of energy called <b>formants</b>; that's how “ah” and “ee” look different even at the same pitch.</li>
+  </ul>
+</section>
+
+<section class="ch" id="diffusion" data-title="Image generation" data-blurb="Diffusion: learning to turn static into pictures.">
+  <div class="kick">Diffusion models</div>
+  <h2>Pictures, <span class="g">pulled out of static.</span></h2>
+  <p class="lede">Most image generators are trained by taking real pictures and adding noise, step by step, until only static is left. The model learns the reverse: given a noisy image, guess the noise so it can be removed. To make a new image, start from pure random static and remove noise again and again, steered by your prompt.</p>
+  <div id="lab-diffusion"></div>
+  <ul class="take">
+    <li>The text prompt is turned into an <b>embedding</b> that steers every denoising step towards images that match it.</li>
+    <li>Different random static gives a different picture for the same prompt. That's the <b>seed</b>.</li>
+    <li>The same idea, extended through time, powers <b>video</b> generation; similar ideas generate music and speech.</li>
+  </ul>
+  <p class="small" style="max-width:70ch;margin-top:18px">The demo blends a drawn picture with noise to show the process. A real model has to predict the noise itself, with no clean picture to look at.</p>
+</section>
+
+<section class="ch" id="rl" data-title="Reinforcement learning" data-blurb="Learning by trial, error and reward. Watch an agent figure out a maze.">
+  <div class="kick">Learning by doing</div>
+  <h2>Trial, error, <span class="g">reward.</span></h2>
+  <p class="lede">Some AI isn't shown the right answers at all. It acts, gets a reward or a penalty, and slowly learns which actions pay off. This is <b>reinforcement learning</b>, a key method behind AlphaGo, robots learning to walk, and part of how chatbots are tuned. The agent below starts knowing nothing. Press play.</p>
+  <div id="lab-rl"></div>
+  <div class="cols">
+    <p><b>Explore or exploit?</b> Move the ε slider above and watch the agent settle or wander.</p>
+    <p><b>Rewards are tricky.</b> An agent optimises exactly what it is rewarded for, not what you meant. Getting the reward right, so it doesn't find a loophole, is a big part of AI safety.</p>
+  </div>
+</section>
+
+<!-- ============ PART V ============ -->
+<div class="part"><div class="eyebrow">Part five</div><h3>Living <em>with</em> AI</h3></div>
+
+<section class="ch" id="realworld" data-title="AI in the real world" data-blurb="Where AI is already at work, from hospitals to weather to your phone.">
+  <div class="kick">Where it's used</div>
+  <h2>Already everywhere, <span class="g">mostly invisible.</span></h2>
+  <p class="lede">Chatbots get the headlines, but most AI quietly works in the background: filtering spam, catching fraud, reading scans, routing deliveries. Pick a field to see what AI really does there today, what's still early, and what's still research.</p>
+  <div id="lab-realworld"></div>
+  <h3 class="sub3">Who is using it: <span class="g">real numbers, country by country.</span></h3>
+  <p class="lede">How many people actually use AI, where does the money go, and how many companies have adopted it? These are measured figures, not guesses, gathered by <b>Our World in Data</b> from Microsoft, the Stanford AI Index and McKinsey.</p>
+  <div id="lab-worldnum"></div>
+</section>
+
+<section class="ch" id="feeds" data-title="Why your feed knows you" data-blurb="Recommendation algorithms: the AI you use most without noticing.">
+  <div class="kick">Recommendation</div>
+  <h2>The AI you meet <span class="g">most often.</span></h2>
+  <p class="lede">Before chatbots, the AI most people used every day was the <b>recommendation algorithm</b>: the system choosing the next video, post, song or product. It places you and every piece of content on a map of tastes (the same idea as embeddings), shows you what sits near you, and learns from every watch, like and skip. It is usually tuned to keep you watching. Use the tiny feed below and watch the app's picture of you move.</p>
+  <div id="lab-feed"></div>
+  <ul class="take">
+    <li>Feeds learn from what you <b>do</b>, not what you say you want. Lingering on something counts as liking it.</li>
+    <li>You can steer: use “not interested”, search for new things, and clear or reset your history.</li>
+    <li>In the EU, the biggest platforms must now offer at least one feed that isn't based on profiling you.</li>
+  </ul>
+</section>
+
+<section class="ch" id="jobs" data-title="AI and jobs" data-blurb="Why AI changes tasks before it changes jobs, and who feels it first.">
+  <div class="kick">Work</div>
+  <h2>Jobs are bundles of tasks, <span class="g">and AI picks at the bundle.</span></h2>
+  <p class="lede">A job is not one thing. It's dozens of tasks: some on a screen, some physical, some about people. AI rarely replaces a whole job at once. It takes over or speeds up particular tasks, and the job changes shape around it. Whether that means fewer jobs, different jobs or better jobs depends on the work, the company and how quickly AI improves. Pick a job and turn up AI's ability.</p>
+  <div id="lab-jobs"></div>
+  <ul class="take">
+    <li>Tasks done on a screen with clear right answers (routine writing, code, summaries) are affected first. Physical work and work with people change more slowly.</li>
+    <li><b>Early signs</b> are showing among young workers in the most exposed jobs. See the numbers below.</li>
+    <li>Economists disagree about the long run. Past technologies destroyed some jobs and created others; how fast this one moves is the big unknown.</li>
+  </ul>
+  <div id="lab-canary"></div>
+</section>
+
+<section class="ch" id="school" data-title="AI and school" data-blurb="When AI helps you learn, when it stops you learning, and why detectors misfire.">
+  <div class="kick">Learning</div>
+  <h2>A brilliant tutor, <span class="g">or a very easy shortcut.</span></h2>
+  <p class="lede">AI can explain anything, any time, at your level. It can also just do your homework. Those two uses have opposite effects. In a 2024 experiment in Turkish high schools, published in 2025, students practising maths with an ordinary chatbot scored far higher on practice problems, then <b>worse</b> on the exam without it. Students given an AI tutor that offered hints instead of answers improved a lot in practice and lost nothing on the exam. And for teachers, the tools that claim to spot AI writing make serious mistakes.</p>
+  <div id="lab-school"></div>
+  <ul class="take">
+    <li>Use AI to <b>explain, quiz and check</b>: “Don't give me the answer, give me a hint”, “Test me on this chapter”, “Where is my reasoning wrong?”</li>
+    <li>Learning needs effort. If the AI does the struggling, you skip the part that makes you better.</li>
+    <li><b>AI detectors are unreliable.</b> A 2023 Stanford study found detectors flagged most essays by non-native English speakers as AI-written, because simpler wording looks “machine-like”. A detector score alone should never decide a cheating case.</li>
+  </ul>
+  <p class="small" style="max-width:76ch;margin-top:18px">The bar chart uses the reported results of Bastani et al. (PNAS, 2025): practice +48% with a plain chatbot and +127% with the tutor; exam −17% for the plain chatbot group and no significant change for the tutor group.</p>
+</section>
+
+<section class="ch" id="bias" data-title="Garbage in, garbage out" data-blurb="How a model learns unfairness from history, even when you hide it.">
+  <div class="kick">Bias from data</div>
+  <h2>It learns our history, <span class="g">unfairness included.</span></h2>
+  <p class="lede">A model trained on past decisions learns to copy them, including their unfairness. Below, a model learns to approve applications from records of who was approved in the past. Both groups are equally qualified. Make the old decisions biased and watch the model copy it. Then try the obvious fix, deleting the group column, and see why it often doesn't work.</p>
+  <div id="lab-bias"></div>
+  <div class="cols">
+    <p><b>Proxies leak the bias back in:</b> drop “group” and a postcode can carry it. Turn up the postcode slider above.</p>
+    <p><b>Real fixes take work:</b> measure outcomes for each group, collect better data, adjust training, and keep humans accountable for decisions that affect people's lives. Laws like the EU AI Act class hiring and credit tools as “high-risk” for this reason (those rules apply from December 2027).</p>
+  </div>
+  <p class="small" style="max-width:70ch;margin-top:18px">A simulated dataset. The model is logistic regression, the same single neuron as chapter 2, trained live in your browser.</p>
+</section>
+
+<section class="ch" id="limits" data-title="What AI gets wrong" data-blurb="Hallucinations, bias, cutoffs and other honest limits.">
+  <div class="kick">Limits</div>
+  <h2>Fluent is not <span class="g">the same as true.</span></h2>
+  <p class="lede">A language model is trained to produce text that <em>sounds</em> right. Usually that is also correct. Sometimes it isn't, and the model gives no warning, because it writes a wrong answer in exactly the same confident voice. Flip the cards to see the common failure modes and why they happen.</p>
+  <div id="lab-limits"></div>
+</section>
+
+<section class="ch" id="prompting" data-title="Using AI well" data-blurb="Better input, better output: the habits that matter.">
+  <div class="kick">Getting good results</div>
+  <h2>Better questions, <span class="g">better answers.</span></h2>
+  <p class="lede">A model only has what you put in the context window. Treat it like a brilliant new colleague who knows nothing about your situation: give it the background, say what you want, show an example. Pick a habit and flip between the weak and the strong version.</p>
+  <div id="lab-prompting"></div>
+</section>
+
+<section class="ch" id="local" data-title="Running AI yourself" data-blurb="Open models, memory and quantisation: what fits on your own device.">
+  <div class="kick">Open models</div>
+  <h2>Can it run <span class="g">on your own machine?</span></h2>
+  <p class="lede">Some companies publish their models' weights so anyone can download and run them: these are <b>open-weight</b> models. Whether one fits on your device comes down to simple arithmetic: every parameter has to sit in memory. <b>Quantisation</b> stores each one with fewer bits, trading a little quality for a lot of space. Pick a model size and a precision and see what it fits on.</p>
+  <div id="lab-local"></div>
+  <ul class="take">
+    <li>Memory needed ≈ <b>parameters × bytes per parameter</b>, plus some extra for the conversation. 7 billion parameters at 16-bit is about 14 GB.</li>
+    <li>Running locally means <b>privacy</b> (nothing leaves your device), no usage fees and it works offline. The cost is speed and, usually, a smaller model.</li>
+    <li>For speed, the model wants to fit in the <b>graphics card's memory</b> (VRAM); spilling into normal RAM works but is much slower.</li>
+  </ul>
+  <h3 class="sub3">Teaching it new tricks, <span class="g">cheaply.</span></h3>
+  <p class="lede">To specialise an open model, for your writing style, a language or a company's documents, you can <b>fine-tune</b> it. Retraining every weight is expensive. The popular shortcut is <b>LoRA</b>: freeze the original weights and train two thin matrices whose product is added on top. It's how hobbyists fine-tune big models on a single graphics card.</p>
+  <div id="lab-lora"></div>
+</section>
+
+<section class="ch" id="fakes" data-title="Spotting fakes" data-blurb="Deepfakes, voice clones, and the labels that try to tell real from made.">
+  <div class="kick">Deepfakes and provenance</div>
+  <h2>Seeing is no longer <span class="g">believing.</span></h2>
+  <p class="lede">AI can now make pictures, voices and videos that most people can't tell from real ones. Two kinds of label try to help. <b>Content Credentials</b> (the C2PA standard) attach a signed note to the file saying how it was made. <b>Invisible watermarks</b> hide a faint pattern in the pixels themselves. The picture below carries both. Edit it the way pictures get edited online, and see which label survives.</p>
+  <div id="lab-fakes"></div>
+  <ul class="take">
+    <li><b>No label proves nothing.</b> Labels are easy to lose and most real photos never had one, so a missing label tells you nothing about whether something is fake.</li>
+    <li><b>Voice clones need only seconds of audio.</b> Agree a family code word, and if a call asks for money urgently, hang up and call back on a number you already know.</li>
+    <li>Scams using AI are growing fast: the FBI counted about <b>$893 million</b> in reported losses linked to AI in 2025. In the EU, providers of AI tools must now mark what their systems generate.</li>
+  </ul>
+</section>
+
+<section class="ch" id="privacy" data-title="Where your chats go" data-blurb="What happens to what you type into a chatbot, and the settings that change it.">
+  <div class="kick">Privacy</div>
+  <h2>Your words <span class="g">go somewhere.</span></h2>
+  <p class="lede">When you send a message to a chatbot, it travels to the company's computers to be answered. What happens next depends on the company and on your settings: it may be <b>saved to your history</b>, <b>checked for safety</b> (sometimes by people), and <b>used to train future models</b>. A 2025 Stanford study of six major AI developers found all of them used chat inputs for training by default. Flip the settings and follow the message.</p>
+  <div id="lab-privacy"></div>
+  <ul class="take">
+    <li>Treat a chatbot like a helpful stranger: don't paste passwords, ID numbers, or other people's private details.</li>
+    <li>Look for the setting that stops your chats being used for training, and use temporary chats for anything sensitive. Policies change, so check them now and then.</li>
+    <li>For truly private work, a model running on your own device never sends your words anywhere.</li>
+  </ul>
+  <p class="small" style="max-width:76ch;margin-top:18px">The map shows a typical setup. Every company's policies and settings differ.</p>
+</section>
+
+<section class="ch" id="agree" data-title="Too agreeable" data-blurb="Why chatbots flatter you, and why it matters.">
+  <div class="kick">Sycophancy</div>
+  <h2>Built to please, <span class="g">not always to help.</span></h2>
+  <p class="lede">Part of training a chatbot is rewarding the answers people rate highly. But people tend to rate agreement and praise highly, even when it's wrong. Lean too hard on that signal and a model learns to tell you what you want to hear. This is called <b>sycophancy</b>. In April 2025 OpenAI rolled back an update to ChatGPT after it became, in the company's words, overly flattering. Slide the reward and watch the answer change.</p>
+  <div id="lab-agree"></div>
+  <ul class="take">
+    <li>If you want a real check, ask for one: “What's wrong with this?”, “Argue the other side”, or “What would an expert criticise?”</li>
+    <li>A chatbot agreeing with you is not evidence that you're right.</li>
+    <li>The same pull shows up in <b>AI companions</b>, apps built to feel like a friend. Some places now regulate them: since 2026, California requires companion chatbots to say they are AI and to have a plan for users in crisis.</li>
+  </ul>
+</section>
+
+<section class="ch" id="rules" data-title="Rules of the road" data-blurb="AI law, and who owns what when AI learns from people's work.">
+  <div class="kick">Law and copyright</div>
+  <h2>The rules are <span class="g">still being written.</span></h2>
+  <p class="lede">Governments are deciding how to regulate AI, and courts are deciding what the old laws mean for it. The most complete law so far is the European Union's <b>AI Act</b>, which sorts uses of AI by how much harm they could do. Meanwhile, writers, artists and news companies have gone to court over AI being trained on their work. File each example into the risk level the EU gives it, then look at where copyright stands.</p>
+  <div id="lab-rules"></div>
+  <ul class="take">
+    <li>The EU AI Act is about <b>uses</b>, not technologies: the same model can be fine in a game and high-risk in a hiring tool.</li>
+    <li>The US has no single federal AI law; states such as California and Colorado have passed their own, and the federal government has pushed back on some of them.</li>
+    <li>This is not legal advice, and the details change often.</li>
+  </ul>
+</section>
+
+<section class="ch" id="safety" data-title="Risks and safety" data-blurb="Real harms today, bigger questions tomorrow, and what's being done.">
+  <div class="kick">The stakes</div>
+  <h2>Powerful tools, <span class="g">real questions.</span></h2>
+  <p class="lede">AI brings real benefits, in medicine, science, accessibility and everyday work, and real risks. Some are here now; some are about where more capable systems could lead. Serious people disagree about how big each risk is. Here is the landscape, side by side.</p>
+  <div id="lab-safety"></div>
+  <h3 class="sub3">Opening the black box: <span class="g">interpretability.</span></h3>
+  <p class="lede">We build these models, but we don't fully understand how they work inside. <b>Interpretability</b> research tries to find out. One method pulls millions of <b>features</b> out of a model's neurons: patterns that fire for one idea, such as a city, a mood or bugs in code. In 2024 Anthropic found a feature for the Golden Gate Bridge inside its Claude model and turned it up, and the model started believing it <i>was</i> the bridge. Being able to read and adjust features could one day help check models for deception or hidden goals.</p>
+  <div id="lab-steer"></div>
+</section>
+
+<section class="ch" id="timeline" data-title="A short history" data-blurb="Seventy-five years from a thought experiment to AI agents.">
+  <div class="kick">How we got here</div>
+  <h2>Seventy-five years, <span class="g">then all at once.</span></h2>
+  <p class="lede">AI is older than most people think. It went through booms and “AI winters” before three things came together around 2012: lots of data, fast graphics chips (GPUs), and better neural-network methods. Click any milestone.</p>
+  <div id="lab-timeline"></div>
+</section>
+
+<section class="ch" id="quiz" data-title="Test yourself" data-blurb="Eighteen questions. See how much of it stuck.">
+  <div class="kick">Check your understanding</div>
+  <h2>So, how does AI <span class="g">actually</span> work?</h2>
+  <p class="lede">Eighteen questions covering the whole guide. Each one comes with an explanation, whether you get it right or not.</p>
+  <div id="lab-quiz"></div>
+</section>
+
+<section class="ch" id="glossary"data-title="Glossary" data-blurb="Every term you'll hear, in one plain sentence each.">
+  <div class="kick">Words you'll hear</div>
+  <h2>The whole vocabulary, <span class="g">in plain English.</span></h2>
+  <p class="lede">Filter by topic or jump by letter. Click a term to open it.</p>
+  <div id="lab-glossary"></div>
+</section>
+
+</main>
+
+<footer>
+  <h3>That's how AI <em>works.</em></h3>
+  <p>Neurons that weigh evidence. Gradient descent that rolls downhill. Networks that stack simple features into complex ones. Tokens, embeddings and attention that turn text into meaning, and a model that writes one token at a time. Everything else (chatbots, image generators, agents) is built from those pieces.</p>
+  <p class="small">Demos run entirely in your browser. Some examples are simplified illustrations and say so. The next-word probabilities and the “Real GPT-2 head” are real outputs of GPT-2 small, run offline.</p>
+</footer>
+
+<script src="core.js"></script>
+<script src="hero.js"></script>
+<script src="labs-learn.js"></script>
+<script src="labs-language.js"></script>
+<script src="labs-beyond.js"></script>
+<script src="labs-living.js"></script>
+<script src="labs-more.js"></script>
+<script src="labs-extra.js"></script>
+<script src="labs-world.js"></script>
+<script src="labs-you.js"></script>
+<script src="labs-you2.js"></script>
+<script src="labs-you3.js"></script>
+<script src="labs-more2.js"></script>
+<script src="labs-more3.js"></script>
+<script src="deeper.js"></script>
+<script src="data-epoch.js"></script>
+<script src="labs-epoch.js"></script>
+<script src="data-owid.js"></script>
+<script src="labs-owid.js"></script>
+<script src="data-gpt2.js"></script>
+<script src="labs-mini.js"></script>
+<script src="labs-mini2.js"></script>
+<script src="glyphs.js"></script>
+<script src="polish.js"></script>
+<script src="cinema.js"></script>
+</body>
+</html>
